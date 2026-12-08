@@ -410,7 +410,7 @@ footer .wrap{position:relative;z-index:1}
    </div>
    <div class="meta">
     <div><span>Version</span><b id="vVersion">1.0.0</b></div>
-    <div><span>Size</span><b id="vSize">121 MB</b></div>
+    <div><span>Size</span><b id="vSize">127 MB</b></div>
     <div><span>Updated</span><b id="vDate">December 2026</b></div>
     <div><span>Requires</span><b id="vReq">Android 7.0 or newer</b></div>
    </div>
@@ -608,7 +608,6 @@ dcBtn.addEventListener('click', () => {
 
 const demoEl = document.getElementById('demoPhone');
 if (CONFIG.video) {
-  // A real recording replaces the simulation, still inside the phone frame
   demoEl.innerHTML = '<div class="screen">' + (/\.(mp4|webm)$/i.test(CONFIG.video)
     ? '<video autoplay muted loop playsinline controls src="' + CONFIG.video + '"></video>'
     : '<iframe src="' + CONFIG.video + '" title="EthixLabs demo" allowfullscreen loading="lazy"></iframe>') + '</div>';
