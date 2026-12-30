@@ -4,179 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EthixLabs: learn ethical hacking on your Android phone</title>
-<meta name="description" content="EthixLabs is a free Android app for learning web and AI-app security. You find and fix weaknesses in VulnShop, a pretend online shop, across 25 short missions.">
+<meta name="description" content="A free Android app for learning web and AI-app security. Find and fix weak spots in VulnShop, a pretend online shop, in 25 short missions.">
+<meta property="og:title" content="EthixLabs">
+<meta property="og:description" content="Learn ethical hacking on your Android phone. Free, safe, and works offline.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#14080B">
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/app/home.jpg">
 <style>
-/* Colours are the app's dark theme tokens (lib/app/theme/app_tokens.dart),
-   so the site and the app look like the same product. */
-:root{
-  --bg:#14080B; --bg2:#1E0C10; --card:#2A1217; --line:#5A2A32;
-  --text:#F6E7D8; --muted:#CDAFA6; --brand:#F0566D; --fill:#C02E47; --rose:#F2A0A8; --gold:#E8B84A;
-  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
-  --pixel:'Pixelify Sans',var(--sans);
-}
+/* Colours match the app's dark theme tokens (lib/app/theme/app_tokens.dart). */
+:root{--bg:#14080B;--bg2:#1E0C10;--card:#2A1217;--line:#5A2A32;--text:#F6E7D8;--muted:#CDAFA6;--fill:#C02E47;--rose:#F2A0A8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--sans)}
-img{max-width:100%}
-a{color:var(--rose);text-underline-offset:3px}
-a:hover{color:var(--text)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+img{max-width:100%;height:auto}
+a{color:var(--rose)}
 :focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-section{padding:72px 0;border-top:1px solid var(--line)}
-section,header{scroll-margin-top:64px}
-h1,h2{font-family:var(--pixel);font-weight:600;line-height:1.15;margin:0}
-h1{font-size:clamp(36px,5.4vw,58px)}
-h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
-h3{font-size:18px;font-weight:600;margin:0 0 4px}
-p{margin:0 0 16px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section,header{scroll-margin-top:60px}
+h1,h2{font-weight:700;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.2;margin-bottom:8px}
+p{margin:0 0 14px}
 .muted{color:var(--muted)}
-.intro{max-width:620px;color:var(--muted);margin-bottom:36px}
-.pixel{image-rendering:pixelated}
 
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(20,8,11,.94);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
-nav .logo img{display:block;height:36px;width:auto}
-nav .links{display:flex;gap:24px;margin-left:auto;align-items:center}
+nav{position:sticky;top:0;z-index:10;background:rgba(20,8,11,.95);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:60px;gap:24px}
+nav img{display:block;height:34px;width:auto;image-rendering:pixelated}
+nav .links{margin-left:auto;display:flex;gap:22px;align-items:center}
 nav .links a{color:var(--muted);text-decoration:none;font-size:15px}
 nav .links a:hover{color:var(--text)}
 
-.btn{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--fill);color:#fff;font:600 16px/1.2 var(--sans);text-decoration:none;border:1px solid var(--fill)}
-.btn:hover{background:#A82840;color:#fff}
-.btn.small{padding:8px 14px;font-size:14px}
-.btn.plain{background:transparent;border-color:var(--line);color:var(--text)}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--fill);border:1px solid var(--fill);color:#fff!important;font-weight:600;text-decoration:none}
+.btn:hover{background:#A82840}
+.btn.small{padding:7px 14px;font-size:14px}
+.btn.plain{background:none;border-color:var(--line)}
 .btn.plain:hover{border-color:var(--muted)}
 
-/* hero */
-.hero{padding:64px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center}
-.hero p.lede{font-size:19px;color:var(--muted);max-width:520px;margin:20px 0 28px}
-.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
-.hero .meta{margin-top:18px;font-size:14px;color:var(--muted)}
-.phones{position:relative;height:540px}
-.phone{position:absolute;width:230px;border:8px solid #2E1519;border-radius:30px;background:var(--bg);overflow:hidden}
+.phone{border:7px solid #2E1519;border-radius:28px;overflow:hidden;background:var(--bg)}
 .phone img{display:block;width:100%;aspect-ratio:1/2;object-fit:cover}
-.phones .back{left:0;top:40px;transform:rotate(-4deg);opacity:.9}
-.phones .front{right:0;top:0}
+
+/* hero */
+.hero{padding:56px 0}
+.hero .wrap{display:grid;grid-template-columns:1fr 260px;gap:56px;align-items:center}
+.hero .lede{font-size:19px;color:var(--muted);max-width:540px;margin:18px 0 26px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.points{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.points li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rose);margin-right:8px;vertical-align:2px}
 
 /* stages */
-.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px}
-.stages li{padding-top:14px;border-top:2px solid var(--line)}
-.stages li:first-child{border-color:var(--brand)}
-.stages b{font:400 13px var(--mono);color:var(--rose);display:block;margin-bottom:6px}
-.stages p{margin:0;color:var(--muted);font-size:16px}
-
-/* features */
-.features{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}
-.features p{margin:0;color:var(--muted);font-size:16px}
-.features .with-art{display:grid;grid-template-columns:1fr 56px;gap:12px}
-
-/* missions table */
-table{width:100%;border-collapse:collapse;font-size:16px}
-th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--muted);font-size:14px}
-td:first-child{white-space:nowrap;font-weight:600}
-td:nth-child(2){white-space:nowrap;color:var(--muted);font-family:var(--mono);font-size:14px}
-.table-scroll{overflow-x:auto}
+.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
+.stages li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stages b{display:block;font-weight:600}
+.stages b::before{content:counter(s) ". ";color:var(--rose)}
+.stages span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:4px}
 
 /* screens */
-.screens{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
-.screens .phone{position:relative;width:100%}
-.screens .phone img{transition:opacity .25s}
-.shot-list{list-style:none;margin:0;padding:0;counter-reset:n}
-.shot-list li{counter-increment:n}
-.shot-list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:32px 1fr;gap:8px;width:100%;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--muted)}
-.shot-list button::before{content:counter(n,decimal-leading-zero);font:400 13px/1.7 var(--mono)}
-.shot-list button:hover{color:var(--text);background:var(--bg2)}
-.shot-list button:focus-visible{outline:2px solid var(--rose)}
-.shot-list button[aria-current="true"]{color:var(--text);background:var(--card)}
-.shot-list button[aria-current="true"]::before{color:var(--rose)}
-.shot-list span{display:block}
-.shot-list small{display:none;color:var(--muted);font-size:15px;line-height:1.5;margin-top:2px}
-.shot-list button[aria-current="true"] small{display:block}
-.shots-note{font-size:14px;color:var(--muted);margin-top:14px}
-
-/* keepers */
-.keepers{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px}
-.keepers figure{margin:0;text-align:center;font-size:14px;color:var(--muted)}
-.keepers img{display:block;width:80px;height:80px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
-.keepers b{display:block;color:var(--text);font-weight:600}
-
-/* changelog */
-.changes{max-width:720px}
-.changes h3{font:400 14px var(--mono);color:var(--rose);margin-bottom:10px}
-.changes ul{margin:0;padding-left:20px;color:var(--muted)}
-.changes li{margin-bottom:6px}
+.screens{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start;margin-top:22px}
+.screens .phone img{transition:opacity .2s}
+.shots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.shots button{all:unset;box-sizing:border-box;width:100%;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--muted)}
+.shots button:hover{color:var(--text);background:var(--bg2)}
+.shots button:focus-visible{outline:2px solid var(--rose)}
+.shots button[aria-current="true"]{color:var(--text);background:var(--card)}
+.caption{margin-top:18px;padding:14px 16px;border-left:2px solid var(--rose);background:var(--bg2);border-radius:0 8px 8px 0}
 
 /* download */
-.download .wrap{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:start}
-.download ol{padding-left:20px;color:var(--muted);margin:0 0 24px}
-.download ol li{margin-bottom:6px}
-dl.facts{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px 20px}
-dl.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-dl.facts div:last-child{border-bottom:0}
-dl.facts dt{color:var(--muted)}
-dl.facts dd{margin:0;font-weight:600;text-align:right}
-.note{font-size:14px;color:var(--muted);margin-top:16px}
+.download .wrap{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:start}
+.download ol{padding-left:20px;margin:0 0 22px;color:var(--muted)}
+dl{margin:0;border:1px solid var(--line);border-radius:10px;padding:4px 18px;background:var(--bg2);font-size:15px}
+dl div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+dl div:last-child{border:0}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:600}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
 
 /* faq */
-details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{cursor:pointer;font-weight:600;font-size:17px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
 summary::marker{color:var(--rose)}
-details p{margin:10px 0 0;color:var(--muted)}
+details p{margin:8px 0 0;color:var(--muted)}
 
-/* footer */
-footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-footer .who{display:flex;gap:14px;align-items:flex-start}
-footer .who img{height:44px;width:auto}
-footer p{margin:0 0 6px}
-footer b{color:var(--text);font-weight:600}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{margin:0 0 4px}
+footer b{color:var(--text)}
 .discord{all:unset;cursor:pointer;color:var(--rose);text-decoration:underline;text-underline-offset:3px}
-.discord:hover{color:var(--text)}
 .discord:focus-visible{outline:2px solid var(--rose)}
 
 @media (max-width:860px){
+  .stages{grid-template-columns:repeat(3,1fr)}
   .hero .wrap,.screens,.download .wrap{grid-template-columns:1fr}
-  .phones{height:470px;max-width:380px;margin:0 auto;width:100%}
-  .phone{width:200px}
-  .screens .phone{max-width:280px;margin:0 auto}
-  .stages{grid-template-columns:1fr 1fr}
-  .features{grid-template-columns:1fr}
+  .hero .phone{display:none}
+  .screens .phone{max-width:240px;margin:0 auto}
   nav .links a:not(.btn){display:none}
 }
-@media (max-width:600px){
-  /* The table becomes one block per tier, so the topics get the full width. */
-  table,tbody,tr,td{display:block}
-  thead{display:none}
-  tr{padding:14px 0;border-bottom:1px solid var(--line)}
-  td{border:0;padding:0}
-  td:first-child{display:inline}
-  td:nth-child(2){display:inline;margin-left:8px}
-  td:nth-child(3){margin-top:6px;color:var(--muted)}
-  .keepers{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
-  .keepers img{width:72px;height:72px;margin:0 auto 6px}
-}
 @media (max-width:520px){
-  .stages{grid-template-columns:1fr}
-  .phones{height:420px}
-  .phone{width:176px}
-  section{padding:56px 0}
+  .stages{grid-template-columns:1fr 1fr}
+  .shots{grid-template-columns:1fr 1fr}
+  section{padding:44px 0}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.screens .phone img{transition:none}}
 </style>
 </head>
 <body>
 
 <nav>
  <div class="wrap">
-  <a class="logo" href="#top"><img class="pixel" src="images/ethixlabs-lockup.png" alt="EthixLabs"></a>
+  <a href="#top"><img src="images/ethixlabs-lockup.png" alt="EthixLabs" width="96" height="37"></a>
   <div class="links">
    <a href="#how">How it works</a>
    <a href="#screens">Screens</a>
@@ -190,214 +129,134 @@ footer b{color:var(--text);font-weight:600}
  <div class="wrap">
   <div>
    <h1>Learn ethical hacking on your phone.</h1>
-   <p class="lede">EthixLabs is a free Android app where you look for weak spots in VulnShop, a pretend online shop, then learn how to fix them. Everything happens inside the app, so nothing real is ever attacked.</p>
+   <p class="lede">Find the weak spots in VulnShop, a pretend online shop, and learn how to fix them. It all happens inside the app, so nothing real is ever attacked.</p>
    <div class="actions">
     <a class="btn" href="#download">Download for Android</a>
     <a class="btn plain" href="#screens">See the screens</a>
    </div>
-   <p class="meta" id="heroMeta">Version 1.0.0, 90 MB, Android 7.0 or newer</p>
+   <ul class="points">
+    <li>Free</li>
+    <li>Works offline after one sign-in</li>
+    <li>25 missions, about 10 minutes each</li>
+    <li>Light and dark mode</li>
+   </ul>
   </div>
-  <div class="phones" aria-hidden="true">
-   <div class="phone back"><img src="images/app/roadmap.jpg" alt=""></div>
-   <div class="phone front"><img src="images/app/home.jpg" alt=""></div>
-  </div>
+  <div class="phone"><img src="images/app/home.jpg" alt="The EthixLabs home screen" width="540" height="1080"></div>
  </div>
 </header>
 
 <section id="how">
  <div class="wrap">
   <h2>How a mission works</h2>
-  <p class="intro">There are 25 missions, based on the OWASP Top 10:2025 and the OWASP Top 10 for LLM Applications. Each one takes about ten minutes and always goes through the same six stages.</p>
+  <p class="muted">The 25 missions follow the OWASP Top 10:2025 and the OWASP Top 10 for LLM apps, from the basics up to chained attacks. Every mission has the same six stages.</p>
   <ol class="stages">
-   <li><b>1. Learn</b><h3>Read the idea</h3><p>A one-page lesson with the key point first. "Go deeper" opens the details if you want them.</p></li>
-   <li><b>2. Observe</b><h3>Look around</h3><p>See how the shop normally behaves before you touch anything.</p></li>
-   <li><b>3. Test</b><h3>Try it safely</h3><p>Send inputs to the VulnShop simulation and watch what changes.</p></li>
-   <li><b>4. Identify</b><h3>Name it</h3><p>Say which weakness you just found.</p></li>
-   <li><b>5. Analyze</b><h3>Think about impact</h3><p>Sort or match a few items to show why it matters.</p></li>
-   <li><b>6. Apply</b><h3>Fix it</h3><p>Read a short scenario and pick the right defense.</p></li>
+   <li><b>Learn</b><span>A one-page lesson, key idea first.</span></li>
+   <li><b>Observe</b><span>See how the shop behaves.</span></li>
+   <li><b>Test</b><span>Try safe inputs in the simulation.</span></li>
+   <li><b>Identify</b><span>Name the weakness.</span></li>
+   <li><b>Analyze</b><span>Show why it matters.</span></li>
+   <li><b>Apply</b><span>Pick the right fix.</span></li>
   </ol>
- </div>
-</section>
-
-<section>
- <div class="wrap">
-  <h2>What's in the app</h2>
-  <p class="intro">We built it for students and beginners, so most of it works offline and nothing assumes you already know security.</p>
-  <div class="features">
-   <div><h3>An offline practice shop</h3><p>VulnShop runs on your phone with fixed rules. There's no server to set up and no real website involved.</p></div>
-   <div class="with-art"><div><h3>VulnBot, the guide</h3><p>Ask it about the lesson you're on. It has built-in answers for when you're offline, and uses AI when you're connected.</p></div><img class="pixel" src="images/vulnbot.png" alt="VulnBot" width="56" height="56"></div>
-   <div><h3>A pre-test and a post-test</h3><p>Twenty questions each, thirty minutes each. Pass the post-test with 80% to get a PDF certificate.</p></div>
-   <div><h3>Rewards along the way</h3><p>XP and ten levels, stars, flags, keys, treasure chests and eleven badges, plus two Keepers you can unlock.</p></div>
-   <div><h3>Library and flashcards</h3><p>Cheat sheets, defenses and short readings, and 93 flashcards in 10 decks with spaced repetition.</p></div>
-   <div><h3>Your progress follows you</h3><p>Sign in with Google once. Your progress is saved on the phone and synced when you're online, and the leaderboard shows real learners.</p></div>
-  </div>
- </div>
-</section>
-
-<section id="missions">
- <div class="wrap">
-  <h2>The 25 missions</h2>
-  <p class="intro">They start with the basics and build up to two missions that chain attacks together.</p>
-  <div class="table-scroll">
-   <table>
-    <thead><tr><th>Tier</th><th>Missions</th><th>What you practise</th></tr></thead>
-    <tbody>
-     <tr><td>Basics</td><td>1 to 4</td><td>What ethical hacking is, how websites get hacked, the OWASP Top 10, the six stages, and the law (RA 10175)</td></tr>
-     <tr><td>Foundational</td><td>5 to 10</td><td>A first mission in each category: IDOR, SQL injection, weak logins, debug mode, exposed secrets, prompt injection</td></tr>
-     <tr><td>Intermediate</td><td>11 to 23</td><td>Privilege escalation, skipping checkout, UNION SQL injection, XSS, default credentials, tokens in URLs, no lockout, verbose errors, exposed config, plaintext and weak passwords, missing HTTPS, system prompt leaks</td></tr>
-     <tr><td>Advanced</td><td>24 and 25</td><td>SQL injection combined with broken access control, up to a full takeover</td></tr>
-    </tbody>
-   </table>
-  </div>
  </div>
 </section>
 
 <section id="screens">
  <div class="wrap">
   <h2>Screens from the app</h2>
-  <p class="intro">These are taken straight from the current version, in dark mode. There's a light mode too.</p>
+  <p class="muted">Straight from the current version.</p>
   <div class="screens">
-   <div class="phone"><img id="shotImg" src="images/app/welcome.jpg" alt="The opening story screen"></div>
+   <div class="phone"><img id="shotImg" src="images/app/welcome.jpg" alt="Opening story screen" width="540" height="1080" loading="lazy"></div>
    <div>
-    <ol class="shot-list" id="shotList"></ol>
-    <p class="shots-note">Pick a screen from the list.</p>
+    <ul class="shots" id="shots"></ul>
+    <p class="caption" id="caption"></p>
    </div>
   </div>
- </div>
-</section>
-
-<section>
- <div class="wrap">
-  <h2>The Keepers</h2>
-  <p class="intro">You play as a Keeper, the one who carries the lantern through VulnShop. Two are open from the start, and two you unlock.</p>
-  <div class="keepers">
-   <figure><img class="pixel" src="images/keeper-vanta.png" alt=""><b>Vanta</b>from the start</figure>
-   <figure><img class="pixel" src="images/keeper-cipher.png" alt=""><b>Cipher</b>from the start</figure>
-   <figure><img class="pixel" src="images/keeper-capyx.png" alt=""><b>Capyx</b>after Mission 13</figure>
-   <figure><img class="pixel" src="images/keeper-zenith.png" alt=""><b>Zenith</b>after all 25</figure>
-  </div>
- </div>
-</section>
-
-<section id="changes">
- <div class="wrap changes">
-  <h2>What changed in this version</h2>
-  <h3>December 2026</h3>
-  <ul>
-   <li>New look: a darker red and gold style, a lantern logo, and a light mode on every screen.</li>
-   <li>Sign in with Google. Your progress syncs, so reinstalling or changing phones no longer loses it.</li>
-   <li>Shorter missions. Lessons fit on one page, Analyze has fewer items, and Apply has two questions.</li>
-   <li>The pre-test now has 20 questions, the same length as the post-test.</li>
-   <li>A short app tour after sign-up, and the leaderboard now shows real rankings.</li>
-  </ul>
  </div>
 </section>
 
 <section id="download" class="download">
  <div class="wrap">
   <div>
-   <h2>Download EthixLabs</h2>
+   <h2>Download</h2>
    <p class="muted">EthixLabs isn't on the Play Store yet, so you install the APK directly.</p>
    <ol>
-    <li>Tap the button below and download the APK.</li>
-    <li>Open it. If Android asks, allow installs from your browser.</li>
-    <li>Sign in with Google and pick your Keeper.</li>
-    <li>Start Mission 1 from Home.</li>
+    <li>Download the APK and open it.</li>
+    <li>If Android asks, allow installs from your browser.</li>
+    <li>Sign in with Google, pick your Keeper, and start Mission 1.</li>
    </ol>
-   <a class="btn" id="apkBtn" href="https://github.com/andreaack/Ethixlabs_Website/releases/latest/download/EthixLabs.apk">Download APK</a>
-   <p class="note">Your browser may warn that APK files can be harmful; that's normal for apps outside the Play Store. Updating from an older version? Uninstall it first to get the new icon. Your progress comes back when you sign in.</p>
+   <a class="btn" id="apkBtn" href="#">Download APK</a>
+   <p class="note">Updating from an older version? Uninstall it first to get the new icon. Your progress comes back when you sign in.</p>
   </div>
-  <dl class="facts">
-   <div><dt>Version</dt><dd id="vVersion">1.0.0</dd></div>
-   <div><dt>Size</dt><dd id="vSize">90 MB</dd></div>
-   <div><dt>Updated</dt><dd id="vDate">December 2026</dd></div>
-   <div><dt>Requires</dt><dd id="vReq">Android 7.0 or newer</dd></div>
-   <div><dt>Price</dt><dd>Free</dd></div>
+  <dl>
+   <div><dt>Version</dt><dd id="vVersion"></dd></div>
+   <div><dt>Size</dt><dd id="vSize"></dd></div>
+   <div><dt>Updated</dt><dd id="vDate"></dd></div>
+   <div><dt>Requires</dt><dd id="vReq"></dd></div>
   </dl>
  </div>
 </section>
 
 <section id="faq">
- <div class="wrap" style="max-width:760px">
+ <div class="wrap" style="max-width:720px">
   <h2>Questions</h2>
-  <details><summary>Do I need internet?</summary><p>Only the first time, to sign in. After that the missions, library, flashcards, both tests and your progress all work offline. Anything you do offline syncs the next time you're connected.</p></details>
-  <details><summary>Why do I need a Google account?</summary><p>So your progress is backed up and can move to another phone. The app doesn't create a separate password.</p></details>
-  <details><summary>What do other learners see about me?</summary><p>Your first and last name, your XP and how many missions you've finished, on the leaderboard. You can switch "Show me on the leaderboard" off in Settings.</p></details>
-  <details><summary>Do I have to use VulnBot?</summary><p>No. You can finish all 25 missions, both tests and the certificate without it.</p></details>
-  <details><summary>Does the app attack real websites?</summary><p>No. Everything happens inside the simulated shop on your phone. Testing a real system without permission is a crime under Republic Act 10175, and the missions say so too.</p></details>
-  <details><summary>How do I get the certificate?</summary><p>Finish all 25 missions, then score 80% or higher on the post-test. The app makes the PDF for you.</p></details>
+  <details><summary>Do I need internet?</summary><p>Only to sign in the first time. After that everything works offline, and your progress syncs when you're back online.</p></details>
+  <details><summary>Why a Google account?</summary><p>So your progress is backed up and follows you to a new phone. The leaderboard shows your name and XP, and you can hide yourself in Settings.</p></details>
+  <details><summary>Does it attack real websites?</summary><p>No. Everything happens in the simulated shop on your phone. Testing real systems without permission is a crime under RA 10175.</p></details>
+  <details><summary>How do I get the certificate?</summary><p>Finish all 25 missions, then score 80% or higher on the 20-question post-test.</p></details>
  </div>
 </section>
 
 <footer>
  <div class="wrap">
-  <div class="who">
-   <img class="pixel" src="images/ethixlabs-mark.png" alt="">
-   <div>
-    <p><b>EthixLabs</b>, made by Andrea C.</p>
-    <p>For educational use only. &copy; 2026 EthixLabs.</p>
-   </div>
-  </div>
-  <div>
-   <p>Questions or feedback? Message me on Discord:</p>
-   <p><button type="button" class="discord" id="dcBtn" title="Copy the username">@andreiack</button></p>
-  </div>
+  <div><p><b>EthixLabs</b>, made by Andrea C.</p><p>For educational use only. &copy; 2026</p></div>
+  <div><p>Feedback? Message me on Discord: <button type="button" class="discord" id="dcBtn" title="Copy the username">@andreiack</button></p></div>
  </div>
 </footer>
 
 <script>
-// Update these when you publish a new APK.
+// The only things to edit when a new APK is released.
 const CONFIG = {
-  apk: "https://github.com/andreaack/Ethixlabs_Website/releases/latest/download/EthixLabs.apk", // hosted on GitHub Releases, too big for the repo
+  apk: "https://github.com/andreaack/Ethixlabs_Website/releases/latest/download/EthixLabs.apk", // GitHub Releases: the APK is too big for the repo
   version: "1.0.0",
   size: "90 MB",
   updated: "December 2026",
   requires: "Android 7.0 or newer",
   discord: "andreiack"
 };
+const $ = id => document.getElementById(id);
+$('apkBtn').href = CONFIG.apk;
+$('vVersion').textContent = CONFIG.version;
+$('vSize').textContent = CONFIG.size;
+$('vDate').textContent = CONFIG.updated;
+$('vReq').textContent = CONFIG.requires;
 
-document.getElementById('apkBtn').href = CONFIG.apk;
-document.getElementById('vVersion').textContent = CONFIG.version;
-document.getElementById('vSize').textContent = CONFIG.size;
-document.getElementById('vDate').textContent = CONFIG.updated;
-document.getElementById('vReq').textContent = CONFIG.requires;
-document.getElementById('heroMeta').textContent = `Version ${CONFIG.version}, ${CONFIG.size}, ${CONFIG.requires}`;
-
-// Screens: a plain list that swaps the picture. No autoplay, so people can read.
+// Click a name to swap the screenshot. No autoplay: people read at their own pace.
 const SCREENS = [
-  ['welcome.jpg',  'Opening story',    'A short story starts the app: every app is a dungeon, and you carry the lantern.'],
-  ['keeper.jpg',   'Pick your Keeper', 'Choose who you play as. Two Keepers unlock later.'],
-  ['home.jpg',     'Home',             'Your guide says hello, and one button starts your next mission.'],
-  ['roadmap.jpg',  'Roadmap',          'All 25 missions on one path, grouped by tier.'],
-  ['briefing.jpg', 'Mission briefing', 'What the mission is about and what you will learn.'],
-  ['learn.jpg',    'Learn',            'The lesson on one page, key idea first.'],
-  ['observe.jpg',  'Observe',          'Look at how the shop behaves.'],
-  ['test.jpg',     'Test',             'Try inputs in the live simulation.'],
-  ['analyze.jpg',  'Analyze',          'Sort a few items by how much damage they could cause.'],
-  ['apply.jpg',    'Apply',            'A short scenario and the right fix.'],
-  ['library.jpg',  'Library',          'Readings and cheat sheets, also offline.']
+  ['welcome',  'Opening story', 'The app opens with a short story: every app is a dungeon, and you carry the lantern.'],
+  ['keeper',   'Pick a Keeper', 'Choose who you play as. Two more Keepers unlock as you go.'],
+  ['roadmap',  'Roadmap',       'All 25 missions on one path, grouped by tier.'],
+  ['learn',    'Learn',         'The lesson on one page, with "Go deeper" for the details.'],
+  ['test',     'Test',          'Try inputs in the live VulnShop simulation.'],
+  ['analyze',  'Analyze',       'Sort a few items by how much damage they could cause.'],
+  ['apply',    'Apply',         'A short scenario and the right fix.'],
+  ['library',  'Library',       'Readings and cheat sheets, also offline.']
 ];
-const list = document.getElementById('shotList');
-const img = document.getElementById('shotImg');
-SCREENS.forEach(([file, title, text], i) => {
-  const li = document.createElement('li');
-  li.innerHTML = `<button type="button"><span>${title}<small>${text}</small></span></button>`;
-  li.firstChild.addEventListener('click', () => show(i));
-  list.appendChild(li);
-});
+const list = $('shots'), img = $('shotImg'), cap = $('caption');
+list.innerHTML = SCREENS.map(([, t], i) => `<li><button type="button" data-i="${i}">${t}</button></li>`).join('');
+list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
 function show(i) {
-  const [file, title] = SCREENS[i];
+  const [file, title, text] = SCREENS[i];
   img.style.opacity = 0;
-  setTimeout(() => { img.src = 'images/app/' + file; img.alt = title + ' screen'; img.style.opacity = 1; }, 120);
+  setTimeout(() => { img.src = `images/app/${file}.jpg`; img.alt = `${title} screen`; img.style.opacity = 1; }, 100);
+  cap.textContent = text;
   list.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === i));
 }
 show(0);
-SCREENS.forEach(([file]) => { new Image().src = 'images/app/' + file; }); // preload, so switching doesn't flash
+// Warm the cache once the page is idle, so switching screens doesn't flash.
+(window.requestIdleCallback || setTimeout)(() => SCREENS.forEach(([f]) => { new Image().src = `images/app/${f}.jpg`; }));
 
-// Discord: click copies the username.
-const dc = document.getElementById('dcBtn');
-dc.addEventListener('click', () => {
-  const done = () => { dc.textContent = 'Copied'; setTimeout(() => dc.textContent = '@' + CONFIG.discord, 1500); };
+$('dcBtn').addEventListener('click', e => {
+  const b = e.currentTarget, done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = '@' + CONFIG.discord, 1500); };
   navigator.clipboard ? navigator.clipboard.writeText(CONFIG.discord).then(done, done) : done();
 });
 </script>
