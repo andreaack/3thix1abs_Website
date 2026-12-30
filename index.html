@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="images/app/home.jpg">
 <style>
 /* Colours match the app's dark theme tokens (lib/app/theme/app_tokens.dart). */
-:root{--bg:#14080B;--bg2:#1E0C10;--card:#2A1217;--line:#5A2A32;--text:#F6E7D8;--muted:#CDAFA6;--fill:#C02E47;--rose:#F2A0A8}
+:root{--bg:#14080B;--bg2:#1E0C10;--card:#2A1217;--line:#5A2A32;--text:#F6E7D8;--muted:#CDAFA6;--fill:#C02E47;--deep:#7E1A2C;--rose:#F2A0A8;--gold:#E8B84A;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -39,13 +39,17 @@ nav .links{margin-left:auto;display:flex;gap:22px;align-items:center}
 nav .links a{color:var(--muted);text-decoration:none;font-size:15px}
 nav .links a:hover{color:var(--text)}
 
-.btn{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--fill);border:1px solid var(--fill);color:#fff!important;font-weight:600;text-decoration:none}
-.btn:hover{background:#A82840}
-.btn.small{padding:7px 14px;font-size:14px}
-.btn.plain{background:none;border-color:var(--line)}
-.btn.plain:hover{border-color:var(--muted)}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--fill);border:1px solid var(--fill);color:#fff!important;font-weight:600;text-decoration:none;
+  box-shadow:3px 3px 0 var(--deep);transition:transform .12s var(--ease),box-shadow .12s var(--ease),background .12s}
+.btn:hover{background:#B02A42;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--deep)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--deep)}
+.btn.small{padding:7px 14px;font-size:14px;box-shadow:2px 2px 0 var(--deep)}
+.btn.plain{background:none;border-color:var(--line);box-shadow:3px 3px 0 var(--card)}
+.btn.plain:hover{border-color:var(--muted);box-shadow:4px 4px 0 var(--card)}
 
-.phone{border:7px solid #2E1519;border-radius:28px;overflow:hidden;background:var(--bg)}
+.phone{border:7px solid #2E1519;border-radius:28px;overflow:hidden;background:var(--bg);box-shadow:8px 8px 0 var(--card)}
+.hero .phone{transform:rotate(2.5deg);transition:transform .4s var(--ease)}
+.hero .phone:hover{transform:rotate(0)}
 .phone img{display:block;width:100%;aspect-ratio:1/2;object-fit:cover}
 
 /* hero */
@@ -54,13 +58,14 @@ nav .links a:hover{color:var(--text)}
 .hero .lede{font-size:19px;color:var(--muted);max-width:540px;margin:18px 0 26px}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
 .points{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
-.points li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rose);margin-right:8px;vertical-align:2px}
+.points li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--rose);margin-right:8px;vertical-align:2px} /* square: a pixel, not a dot */
 
 /* stages */
 .stages{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
-.stages li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stages li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:10px;padding:14px;transition:transform .2s var(--ease),border-color .2s}
+.stages li:hover{transform:translateY(-3px);border-top-color:var(--rose)}
 .stages b{display:block;font-weight:600}
-.stages b::before{content:counter(s) ". ";color:var(--rose)}
+.stages b::before{content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;background:var(--card);border:1px solid var(--line);border-radius:4px;color:var(--rose);font-size:13px}
 .stages span{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:4px}
 
 /* screens */
@@ -74,14 +79,32 @@ nav .links a:hover{color:var(--text)}
 .caption{margin-top:18px;padding:14px 16px;border-left:2px solid var(--rose);background:var(--bg2);border-radius:0 8px 8px 0}
 
 /* download */
-.download .wrap{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:start}
-.download ol{padding-left:20px;margin:0 0 22px;color:var(--muted)}
-dl{margin:0;border:1px solid var(--line);border-radius:10px;padding:4px 18px;background:var(--bg2);font-size:15px}
-dl div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+.download{position:relative;overflow:hidden;border-top:0;color:#fff;
+  /* a faint pixel checkerboard on the red, like the app's dungeon tiles */
+  background:repeating-conic-gradient(rgba(0,0,0,.06) 0 25%,transparent 0 50%) 0 0/16px 16px,linear-gradient(160deg,#C9334C,#9C2239)}
+.download::before,.download::after{content:"";position:absolute;left:0;right:0;height:8px;
+  background:repeating-linear-gradient(90deg,var(--bg) 0 8px,transparent 8px 16px)} /* stepped pixel edge */
+.download::before{top:0}
+.download::after{bottom:0}
+.download .wrap{position:relative;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:start}
+.download .muted,.download ol,.download .note{color:#FBE3E6}
+.download ol{padding-left:20px;margin:0 0 24px}
+.download ol li{margin-bottom:4px}
+.download .btn{background:var(--text);border-color:var(--text);color:#3A1519!important;font-size:18px;padding:14px 28px;box-shadow:4px 4px 0 #5E1222}
+.download .btn:hover{background:#fff;box-shadow:5px 5px 0 #5E1222}
+.download .btn:active{box-shadow:1px 1px 0 #5E1222}
+dl{margin:0;border-radius:10px;padding:4px 18px;background:rgba(20,8,11,.32);font-size:15px}
+dl div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.18)}
 dl div:last-child{border:0}
-dt{color:var(--muted)}
+dt{color:#FBE3E6}
 dd{margin:0;font-weight:600}
-.note{font-size:14px;color:var(--muted);margin-top:14px}
+.note{font-size:14px;margin-top:16px;max-width:460px}
+.bot{display:flex;align-items:flex-end;gap:10px;margin-top:18px}
+.bot img{width:88px;height:88px;image-rendering:pixelated;transform-origin:50% 100%}
+.bot .bubble{position:relative;background:var(--text);color:#3A1519;font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;margin-bottom:46px}
+.bot .bubble::after{content:"";position:absolute;left:-6px;bottom:10px;border:6px solid transparent;border-right-color:var(--text);border-left:0}
+.download.in .bot img{animation:hop .6s var(--ease) .3s 1}
+@keyframes hop{30%{transform:translateY(-10px) rotate(-4deg)}60%{transform:translateY(0) rotate(2deg)}}
 
 /* faq */
 details{border-bottom:1px solid var(--line);padding:14px 0}
@@ -89,17 +112,37 @@ summary{cursor:pointer;font-weight:600}
 summary::marker{color:var(--rose)}
 details p{margin:8px 0 0;color:var(--muted)}
 
-footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer{padding:44px 0 32px;font-size:14px;color:var(--muted);background:var(--bg2)}
 footer p{margin:0 0 4px}
-footer b{color:var(--text)}
-.discord{all:unset;cursor:pointer;color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+footer b{color:var(--text);font-size:16px}
+.discord{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:var(--text);font-weight:600;
+  box-shadow:3px 3px 0 var(--card);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.discord:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--card)}
 .discord:focus-visible{outline:2px solid var(--rose)}
+footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer .brand{display:flex;gap:14px;align-items:flex-start}
+footer .brand img{width:40px;height:auto;image-rendering:pixelated;animation:flicker 4s steps(1) infinite}
+@keyframes flicker{0%,100%{opacity:1}46%{opacity:.85}48%{opacity:1}72%{opacity:.92}}
+footer h3{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--text);margin:0 0 10px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:6px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--text)}
+.keepers{display:flex;gap:6px;margin-top:14px}
+.keepers img{width:36px;height:36px;image-rendering:pixelated;background:var(--bg2);border:1px solid var(--line);border-radius:6px;transition:transform .15s var(--ease)}
+.keepers img:hover{transform:translateY(-4px)}
+.bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:13px}
+
+/* scroll reveal: each block fades up once; off when the visitor prefers less motion */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
 
 @media (max-width:860px){
   .stages{grid-template-columns:repeat(3,1fr)}
   .hero .wrap,.screens,.download .wrap{grid-template-columns:1fr}
   .hero .phone{display:none}
+  footer .grid{grid-template-columns:1fr 1fr}
+  footer .grid>div:first-child{grid-column:1/-1}
   .screens .phone{max-width:240px;margin:0 auto}
   nav .links a:not(.btn){display:none}
 }
@@ -108,7 +151,11 @@ footer b{color:var(--text)}
   .shots{grid-template-columns:1fr 1fr}
   section{padding:44px 0}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.screens .phone img{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -145,11 +192,11 @@ footer b{color:var(--text)}
  </div>
 </header>
 
-<section id="how">
+<section id="how" class="reveal-host">
  <div class="wrap">
   <h2>How a mission works</h2>
   <p class="muted">The 25 missions follow the OWASP Top 10:2025 and the OWASP Top 10 for LLM apps, from the basics up to chained attacks. Every mission has the same six stages.</p>
-  <ol class="stages">
+  <ol class="stages reveal">
    <li><b>Learn</b><span>A one-page lesson, key idea first.</span></li>
    <li><b>Observe</b><span>See how the shop behaves.</span></li>
    <li><b>Test</b><span>Try safe inputs in the simulation.</span></li>
@@ -164,7 +211,7 @@ footer b{color:var(--text)}
  <div class="wrap">
   <h2>Screens from the app</h2>
   <p class="muted">Straight from the current version.</p>
-  <div class="screens">
+  <div class="screens reveal">
    <div class="phone"><img id="shotImg" src="images/app/welcome.jpg" alt="Opening story screen" width="540" height="1080" loading="lazy"></div>
    <div>
     <ul class="shots" id="shots"></ul>
@@ -174,7 +221,7 @@ footer b{color:var(--text)}
  </div>
 </section>
 
-<section id="download" class="download">
+<section id="download" class="download reveal">
  <div class="wrap">
   <div>
    <h2>Download</h2>
@@ -187,12 +234,15 @@ footer b{color:var(--text)}
    <a class="btn" id="apkBtn" href="#">Download APK</a>
    <p class="note">Updating from an older version? Uninstall it first to get the new icon. Your progress comes back when you sign in.</p>
   </div>
-  <dl>
-   <div><dt>Version</dt><dd id="vVersion"></dd></div>
-   <div><dt>Size</dt><dd id="vSize"></dd></div>
-   <div><dt>Updated</dt><dd id="vDate"></dd></div>
-   <div><dt>Requires</dt><dd id="vReq"></dd></div>
-  </dl>
+  <div>
+   <dl>
+    <div><dt>Version</dt><dd id="vVersion"></dd></div>
+    <div><dt>Size</dt><dd id="vSize"></dd></div>
+    <div><dt>Updated</dt><dd id="vDate"></dd></div>
+    <div><dt>Requires</dt><dd id="vReq"></dd></div>
+   </dl>
+   <div class="bot" aria-hidden="true"><img src="images/vulnbot.png" alt="" width="88" height="88"><span class="bubble">See you in Mission 1.</span></div>
+  </div>
  </div>
 </section>
 
@@ -208,8 +258,33 @@ footer b{color:var(--text)}
 
 <footer>
  <div class="wrap">
-  <div><p><b>EthixLabs</b>, made by Andrea C.</p><p>For educational use only. &copy; 2026</p></div>
-  <div><p>Feedback? Message me on Discord: <button type="button" class="discord" id="dcBtn" title="Copy the username">@andreiack</button></p></div>
+  <div class="grid">
+   <div>
+    <div class="brand">
+     <img src="images/ethixlabs-mark.png" alt="" width="40" height="47">
+     <div><p><b>EthixLabs</b></p><p>A pocket lab for learning web security, made by Andrea C.</p></div>
+    </div>
+    <div class="keepers" aria-label="The four Keepers">
+     <img src="images/keeper-vanta.png" alt="Vanta" title="Vanta" width="36" height="36">
+     <img src="images/keeper-cipher.png" alt="Cipher" title="Cipher" width="36" height="36">
+     <img src="images/keeper-capyx.png" alt="Capyx" title="Capyx" width="36" height="36">
+     <img src="images/keeper-zenith.png" alt="Zenith" title="Zenith" width="36" height="36">
+    </div>
+   </div>
+   <div>
+    <h3>On this page</h3>
+    <ul><li><a href="#how">How it works</a></li><li><a href="#screens">Screens</a></li><li><a href="#download">Download</a></li><li><a href="#faq">Questions</a></li></ul>
+   </div>
+   <div>
+    <h3>Say hi</h3>
+    <p>Questions or feedback? Find me on Discord.</p>
+    <p style="margin-top:10px"><button type="button" class="discord" id="dcBtn" title="Copy the username"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.2 18.2A19.8 19.8 0 0 0 6.2 21l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.8-3.5-13.6ZM8.3 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span>@andreiack</span></button></p>
+   </div>
+  </div>
+  <div class="bottom">
+   <span>For educational use only. Practise on VulnShop, never on real systems.</span>
+   <span>&copy; 2026 EthixLabs</span>
+  </div>
  </div>
 </footer>
 
@@ -256,9 +331,16 @@ show(0);
 (window.requestIdleCallback || setTimeout)(() => SCREENS.forEach(([f]) => { new Image().src = `images/app/${f}.jpg`; }));
 
 $('dcBtn').addEventListener('click', e => {
-  const b = e.currentTarget, done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = '@' + CONFIG.discord, 1500); };
+  const label = e.currentTarget.querySelector('span');
+  const done = () => { label.textContent = 'Copied'; setTimeout(() => label.textContent = '@' + CONFIG.discord, 1500); };
   navigator.clipboard ? navigator.clipboard.writeText(CONFIG.discord).then(done, done) : done();
 });
+
+// Fade blocks in the first time they scroll into view.
+const io = 'IntersectionObserver' in window && new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+}), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 </script>
 </body>
 </html>
